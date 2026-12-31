@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title">
+  <title id="title">VibeLens real-time AI selfie studio illustration</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#42234f"/>
+      <stop offset="1" stop-color="#172d4a"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fb7185"/>
+      <stop offset=".55" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="183" cy="220" r="155" fill="#c084fc" opacity=".08"/>
+  <text x="48" y="65" fill="#e9b8ff" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">VIBELENS</text>
+  <text x="48" y="113" fill="#fff" font-family="Arial,sans-serif" font-size="32" font-weight="700">See yourself</text>
+  <text x="48" y="151" fill="#fff" font-family="Arial,sans-serif" font-size="32" font-weight="700">in a new light.</text>
+  <text x="48" y="187" fill="#c8bfd7" font-family="Arial,sans-serif" font-size="15">Real-time AI selfie studio</text>
+  <rect x="48" y="215" width="48" height="8" rx="4" fill="#fb7185"/>
+  <rect x="106" y="215" width="48" height="8" rx="4" fill="#fbbf24"/>
+  <rect x="164" y="215" width="48" height="8" rx="4" fill="#38bdf8"/>
+  <rect x="222" y="215" width="48" height="8" rx="4" fill="#c084fc"/>
+  <text x="48" y="253" fill="#b8aeca" font-family="Arial,sans-serif" font-size="12">LIVE FILTERS  •  FACE MESH  •  BODY POSE</text>
+  <rect x="427" y="35" width="235" height="350" rx="22" fill="#0b1222" stroke="#6c5c81" stroke-width="2"/>
+  <rect x="440" y="48" width="209" height="324" rx="15" fill="#342c49"/>
+  <circle cx="545" cy="169" r="81" fill="url(#glow)" opacity=".8"/>
+  <path d="M480 284c8-55 30-80 65-80s57 25 65 80" fill="#4e4563"/>
+  <ellipse cx="545" cy="162" rx="46" ry="57" fill="#f1c4a9"/>
+  <path d="M498 155c-3-42 16-71 50-71 35 0 52 28 45 70-8-17-22-28-45-30-20-2-35 10-50 31z" fill="#2a2236"/>
+  <path d="M512 155h17m32 0h17" stroke="#493847" stroke-width="4" stroke-linecap="round"/>
+  <path d="M536 183c6 5 12 5 18 0" fill="none" stroke="#b45b68" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".9">
+    <circle cx="512" cy="145" r="3"/><circle cx="529" cy="145" r="3"/><circle cx="561" cy="145" r="3"/><circle cx="578" cy="145" r="3"/>
+    <circle cx="504" cy="169" r="3"/><circle cx="520" cy="177" r="3"/><circle cx="545" cy="183" r="3"/><circle cx="570" cy="177" r="3"/><circle cx="586" cy="169" r="3"/>
+    <circle cx="520" cy="201" r="3"/><circle cx="545" cy="211" r="3"/><circle cx="570" cy="201" r="3"/>
+  </g>
+  <rect x="503" y="314" width="84" height="34" rx="17" fill="url(#glow)"/>
+  <circle cx="545" cy="331" r="11" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>

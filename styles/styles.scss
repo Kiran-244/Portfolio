@@ -7,7 +7,7 @@
 
 :root {
     --color-primary: #191d2b;
-    --color-secondary: #27AE60;
+    --color-secondary: #38BDF8;
     --color-white: #FFFFFF;
     --color-black: #000;
     --color-grey0: #f8f8f8;
@@ -17,6 +17,8 @@
     --color-grey-4: #454e56;
     --color-grey-5: #2a2e35;
     --color-grey-6: #12181b;
+    --color-icon: #FFFFFF;
+    --color-icon-on-primary: #FFFFFF;
     --br-sm-2: 14px;
     --box-shadow-1: 0 3px 15px rgba(0,0,0,.3);
 }
@@ -33,6 +35,8 @@
     --color-grey-4: #454e56;
     --color-grey-5: #f8f8f8;
     --color-grey-6: #12181b;
+    --color-icon: #FFFFFF;
+    --color-icon-on-primary: #454e56;
 }
 
 body {
@@ -41,6 +45,153 @@ body {
     font-size: 1.1rem;
     color: var(--color-white);
     transition: all .4s ease-in-out;
+}
+
+.contact-reference {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 0 5rem;
+
+    .contact-reference-heading {
+        margin-bottom: 2rem;
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            padding: .65rem 1.1rem;
+            border: 1px solid var(--color-grey-4);
+            border-radius: 2rem;
+            background: var(--color-grey-5);
+            color: var(--color-grey-2);
+            font-size: .9rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+
+            span {
+                width: .65rem;
+                height: .65rem;
+                border-radius: 50%;
+                background: #4ade80;
+                box-shadow: 0 0 12px rgba(74, 222, 128, .6);
+            }
+        }
+
+        h2 {
+            margin: 2rem 0 1.5rem;
+            font-size: clamp(2.7rem, 7vw, 4.5rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        p {
+            max-width: 700px;
+            color: var(--color-grey-2);
+            font-size: clamp(1.1rem, 2.7vw, 1.6rem);
+            line-height: 1.7;
+        }
+    }
+
+    .contact-reference-card {
+        padding: 1.2rem;
+        border: 1px solid var(--color-grey-4);
+        border-radius: 24px;
+        background: linear-gradient(135deg, var(--color-grey-5), var(--color-primary));
+        box-shadow: var(--box-shadow-1);
+    }
+
+    .contact-reference-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        min-width: 0;
+        padding: 1.2rem .8rem;
+        border-bottom: 1px solid var(--color-grey-4);
+        color: inherit;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        > i {
+            flex: 0 0 2.5rem;
+            color: var(--color-secondary);
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: .15rem;
+            min-width: 0;
+        }
+
+        div span {
+            color: var(--color-grey-2);
+            font-size: .9rem;
+            font-weight: 500;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+
+        strong {
+            overflow-wrap: anywhere;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        &[href]:hover {
+            border-radius: 12px;
+            background: rgba(128, 160, 190, .12);
+        }
+    }
+
+    .contact-reference-socials {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.8rem;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 4.5rem;
+            height: 4.5rem;
+            border: 1px solid var(--color-grey-4);
+            border-radius: 50%;
+            background: var(--color-grey-5);
+            color: var(--color-icon-on-primary);
+            font-size: 1.6rem;
+            transition: all .3s ease-in-out;
+
+            &:hover {
+                background: var(--color-secondary);
+                transform: translateY(-3px);
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .contact-reference {
+        padding-top: .5rem;
+
+        .contact-reference-card {
+            padding: .6rem;
+        }
+
+        .contact-reference-row {
+            gap: .8rem;
+            padding: 1rem .5rem;
+
+            strong {
+                font-size: .95rem;
+            }
+        }
+    }
 }
 
 a {
@@ -109,14 +260,14 @@ section {
         box-shadow: var(--box-shadow-1) ;
         i {
             font-size: 1.2rem;
-            color: var(--color-grey-2);
+            color: var(--color-icon);
             pointer-events: none;
         }
     }
     .active-btn {
         background-color: var(--color-secondary);
         transition: all .4s ease-in-out;
-        i { color: var(--color-white); }
+        i { color: var(--color-icon); }
     }
 }
 
@@ -137,7 +288,7 @@ section {
     &:active{ transform: translateY(-3px); }
     i{
         font-size: 1.4rem;
-        color: var(--color-grey-2);
+        color: var(--color-icon);
         pointer-events: none;
     }
 }
@@ -164,16 +315,22 @@ section {
             clip-path: polygon(0 0, 46% 0, 79% 100%, 0% 100%);
         }
         .image {
+            position: relative;
+            overflow: hidden;
             border-radius: var(--br-sm-2);
-            height: 90%;
             width: 68%;
+            aspect-ratio: .78;
             margin-left: 4rem;
             background-color: var(--color-black);
             transition: all .4s ease-in-out;
             img {
+                position: absolute;
+                inset: 0;
                 width: 100%;
                 height: 100%;
+                display: block;
                 object-fit: cover;
+                object-position: center top;
                 transition: all .4s ease-in-out;
                 filter: grayscale(100%);
                 &:hover{
@@ -335,12 +492,25 @@ section {
     padding-bottom: 3rem;
     .timeline-item {
         position: relative;
-        padding-left: 3rem;
-        border-left: 1px solid var(--color-grey-5);
+        min-width: 0;
+        padding: 1.5rem;
+        border: 1px solid rgba(108, 121, 131, .24);
+        border-radius: 16px;
+        background-color: var(--color-primary);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
+        cursor: pointer;
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                transform: translateY(-3px);
+                border-color: var(--color-secondary);
+                box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+            }
+        }
+
         .tl-icon {
-            position: absolute;
-            left: -27px;
-            top: 0;
+            position: static;
             background-color: var(--color-secondary);
             width: 50px;
             height: 50px;
@@ -348,7 +518,11 @@ section {
             display: flex;
             align-items: center;
             justify-content: center;
-            i { font-size: 1.3rem; }
+            margin-bottom: 1rem;
+            i {
+                font-size: 1.3rem;
+                color: var(--color-icon);
+            }
         }
         .tl-duration {
             padding: .2rem .6rem;
@@ -412,7 +586,15 @@ section {
             h3 {
                 font-size: 1.5rem;
                 color: var(--color-white);
+                margin-bottom: .5rem;
+                text-align: center;
+            }
+            p {
+                max-width: 85%;
                 margin-bottom: 1.5rem;
+                color: var(--color-white);
+                font-size: .9rem;
+                text-align: center;
             }
             .icons {
                 display: flex;
@@ -429,15 +611,34 @@ section {
                     margin: 0 1rem;
                     cursor: pointer;
                     transition: all .4s ease-in-out;
+                    &.private-code-button {
+                        border: 0;
+                        padding: 0;
+                        font: inherit;
+                    }
                     i {
                         font-size: 1.5rem;
-                        color: var(--color-white);
+                        color: var(--color-icon-on-primary);
                         margin: 0 1rem;
                     }
                     &:hover {
                         background-color: var(--color-white);
                         i { color: var(--color-primary); }
                     }
+                }
+            }
+            .private-code-notice {
+                max-width: 85%;
+                margin: 1rem 0 0;
+                padding: .55rem .8rem;
+                border: 1px solid rgba(255, 255, 255, .45);
+                border-radius: 10px;
+                color: var(--color-white);
+                font-size: .8rem;
+                text-align: center;
+
+                &[hidden] {
+                    display: none;
                 }
             }
         }
@@ -501,105 +702,6 @@ section {
 }
 
 
-//Contact section
-.contact-content-con {
-    display: flex;
-    padding-top: 3.5rem;
-    .left-contact {
-        flex: 2;
-        h4 {
-            margin-top: 1rem;
-            font-size: 2rem;
-            text-transform: uppercase;
-        }
-        p {
-            margin: 1rem 0;
-            line-height: 2rem;
-        }
-
-        .contact-info {
-            .contact-item {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                p {
-                    margin: .3rem 0 !important;
-                    padding: 0 !important;
-                }
-                .icon {
-                    display: grid;
-                    grid-template-columns: 40px 1fr;
-                    i {
-                        display: flex;
-                        align-items: center;
-                        font-size: 1.3rem;
-                    }
-                }
-            }
-        }
-
-        .contact-icon {
-            display: flex;
-            margin-top: 2rem;
-            a {
-                display: flex;
-                align-items: center;
-                color: var(--color-white);
-                background-color: var(--color-grey-5);
-                cursor: pointer;
-                justify-content: center;
-                width: 50px;
-                height: 50px;
-                border-radius: 50%;
-                margin: 0 .4rem;
-                transition: all .4s ease-in-out;
-                &:hover {
-                    background-color: var(--color-secondary);
-                    i { color: var(--color-primary); }
-                }
-                i {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 1.3rem;
-                }
-            }
-        }
-    }
-
-    .right-contact {
-        flex: 3;
-        margin-left: 3rem;
-        .input-control {
-            margin: 1.5rem 0;
-            input, textarea {
-                border-radius: 30px;
-                font-weight: inherit;
-                font-size: inherit;
-                font-family: inherit;
-                padding: .8rem 1.1rem;
-                outline: none;
-                border: none;
-                background-color: var(--color-grey-5);
-                width: 100%;
-                color: var(--color-white);
-                resize: none;
-            }
-        }
-        .i-c-2 {
-            display: flex;
-            :last-child{
-                margin-left: 1.5rem;
-            }
-        }
-        .submit-btn {
-            display: flex;
-            justify-content: flex-start;
-        }
-    }
-}
-
-
 /*Independed components*/
 .btn-con {
     display: flex;
@@ -623,6 +725,7 @@ section {
         justify-content: center;
         border-radius: 50%;
         padding: 1rem;
+        i { color: var(--color-icon); }
     }
     &::before {
         content: '';
@@ -668,4 +771,4 @@ section {
     }
 }
 
-@import './media';
+@import './meddia';

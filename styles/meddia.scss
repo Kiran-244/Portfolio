@@ -2,6 +2,16 @@
     padding-left: 0;
 }
 
+@media (hover: none) and (pointer: coarse) {
+    .header-content .left-header .image img {
+        filter: grayscale(0);
+    }
+
+    .header-content .left-header .image:active img {
+        filter: grayscale(100%);
+    }
+}
+
 @media screen and (max-width: 600px) {
     header{
         padding: 0 !important;
@@ -12,6 +22,7 @@
     }
     .header-content{
         grid-template-columns: repeat(1, 1fr);
+        row-gap: 2rem;
         padding-bottom: 6rem;
     }
 
@@ -30,10 +41,20 @@
             text-align: center;
             padding-top: 3rem;
         }
+        p{
+            text-align: center;
+        }
+        .btn-con{
+            align-self: center;
+        }
     }
     .header-content .left-header .image{
-        margin: 0 auto;
-        width: 90%;
+        margin: 0 auto !important;
+        width: 70% !important;
+    }
+
+    .header-content .left-header .image img{
+        filter: grayscale(0);
     }
 
     .controls{
@@ -70,7 +91,7 @@
     }
 
     .container{
-        padding: 2rem 2.5rem !important;
+        padding: 2rem 1.25rem !important;
     }
 
     .about-stats{
@@ -90,42 +111,6 @@
         padding-bottom: 6rem;
     }
 
-    .contact-content-con{
-        flex-direction: column;
-        .right-contact{
-            margin-left: 0;
-            margin-top: 2.5rem;
-        }
-        
-    }
-    .contact-content-con .right-contact .i-c-2{
-        flex-direction: column;
-    }
-    .contact-content-con .right-contact .i-c-2 :last-child{
-        margin-left: 0;
-        margin-top: 1.5rem;
-    }
-
-    .contact-content-con .right-contact{
-        margin-bottom: 6rem;
-    }
-
-    .contact-item{
-        flex-direction: column;
-        margin: 1rem 0;
-        p{
-            font-size: 15px;
-            color: var(--color-grey-2);
-        }
-        span{
-            font-size: 15px;
-        }
-        .icon{
-            grid-template-columns: 25px 1fr;
-        }
-    }
-
-
     .main-title{
         h2{
             font-size: 2rem;
@@ -142,26 +127,6 @@
 @media screen and (max-width:1432px){
     .container{
         padding: 7rem 11rem;
-    }
-
-    .contact-content-con{
-        flex-direction: column;
-        .right-contact{
-            margin-left: 0;
-            margin-top: 2.5rem;
-        }
-        
-    }
-    .contact-content-con .right-contact .i-c-2{
-        flex-direction: column;
-    }
-    .contact-content-con .right-contact .i-c-2 :last-child{
-        margin-left: 0;
-        margin-top: 1.5rem;
-    }
-
-    .contact-content-con .right-contact{
-        margin-bottom: 6rem;
     }
 
     .main-title{
